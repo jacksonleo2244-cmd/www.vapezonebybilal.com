@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vape Zone by Bilal</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Marquee */
+        .marquee {
+            background-color: black;
+            color: whitesmoke;
+            padding: 18px;
+            text-align: center;
+            font-weight: bold;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+        .marquee span {
+            display: inline-block;
+            animation: marquee 10s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Header */
+        header {
+            background-color: #003366; /* Navy */
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .site-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-buttons button {
+            background-color: #0055aa; /* Complementary blue */
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .nav-buttons button:hover {
+            background-color: #004499;
+        }
+        .search-bar {
+            display: flex;
+        }
+        .search-bar input {
+            padding: 5px;
+        }
+        .search-bar button {
+            padding: 5px;
+            background-color: #0055aa;
+            color: white;
+            border: none;
+        }
+
+        /* Slider Section */
+        .slider-section {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        .slider {
+            display: flex;
+            width: 300%; /* 3 slides */
+            animation: slide 10s infinite;
+        }
+        .slide {
+            width: 33.33%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            33% { transform: translateX(-33.33%); }
+            66% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 20px;
+            background-color: white;
+        }
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .category {
+            padding: 10px;
+            background-color: #003366;
+            color: white;
+            cursor: pointer;
+        }
+        .category:hover {
+            background-color: #0055aa;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* Order Now Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+        }
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-content input, .modal-content button {
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 20px;
+        
+            background-color: #f0f0f0;
+        }
+        .map-container {
+            height: 400px;
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            color: #0055aa;
+        }
+
+        /* Sections for Navigation */
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee -->
+    <div class="marquee">
+        <span>Welcome to Vape Zone by Bilal - Your Ultimate Vape Destination! <br>
+            <font color="red">  NOTE: </font> this product is highly addictive
+        </span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="site-name">Vape Zone by Bilal</div>
+        <div class="nav-buttons">
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('about')">About US </button>
+            <button onclick="showSection('contact')">Contact</button>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search...">
+            <button>Search</button>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <!-- Slider Section -->
+        <div class="slider-section">
+            <div class="slider">+Slide+1
+                <div class="slide" style="background-image: url('https://www.oxva.com/cdn/shop/files/XLIM_PRO_2_DNA_WEB_BANNER_02.jpg?v=1755656698');"></div>
+                <div class="slide" style="background-image: url('https://cdn.shopify.com/s/files/1/0502/8033/3505/files/XLIM-3-ULTRA_Mocha-Brown_db4b7d21-8ddc-4072-8674-79225128ac2b.avif?v=1762837381');"></div>
+                <div class="slide" style="background-image: url('https://www.oxva.com/cdn/shop/files/20251017-161803.avif?v=1760689178');"></div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="categories">
+                <div class="category" onclick="filterProducts('pods')">Pods</div>
+                <div class="category" onclick="filterProducts('cartridges')">Cartridges</div>
+                <div class="category" onclick="filterProducts('puff')">Puff Pods</div>
+                <div class="category" onclick="filterProducts('e liquids')">E-liquids</div>
+                <div class="category" onclick="filterProducts('all')">All</div>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Sample Products -->
+                <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://cdn.shopify.com/s/files/1/0502/8033/3505/files/BG_1_f901dd75-7abc-4bfc-85a7-52a564e43a9d.avif?v=1756174080" alt="Pod 1">
+                    <h3>oxva xlim Pro DNA </h3>
+                    <p>$30.00</p> 
+
+
+
+                </div>
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://m.media-amazon.com/images/I/71NTVJq9KUL.jpg" alt="Cartridge 1">
+                    <h3> Xlim go Coil
+                        (2ml)
+                    </h3>
+                    <p>$3.00</p>
+                </div>
+                <div class="product" data-category="puff" onclick="openOrderModal('Puff Pod 1')">
+                    <img src="https://cdn.shopify.com/s/files/1/0054/1235/6194/files/LANAVAPE_Starship_12_000_5_Nic_50mg_-_Punk_Juice_Vape_Store.png?v=1744266818" alt="Puff Pod 1">
+                    <h3>Puff pod dispossiable </h3>
+                    <p>$15.00</p>
+                </div>
+                <!-- Add more products as needed -->
+
+                   <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://cdn.shopify.com/s/files/1/0502/8033/3505/files/Celadon_Marble.png?v=1746586796" alt="Pod 1">
+                    <h3>oxva SQ pro 2 </h3>
+                    <p>$30.00</p> 
+                </div>
+
+                   <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://cdn.shopifycdn.net/s/files/1/0502/8033/3505/files/05_10db8147-26f8-47ac-b409-cf9cd9224592.png?v=1702001040" alt="Pod 1">
+                    <h3>oxva Oneo </h3>
+                    <p>$22.00</p> 
+
+                </div>
+
+                   <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://www.oxva.com/cdn/shop/files/Natural_Green.png?v=1728890824" alt="Pod 1">
+                    <h3>oxva V PRIME  </h3>
+                    <p>$30.00</p> 
+
+                </div>
+
+
+
+                   <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://cdn.shopify.com/s/files/1/0502/8033/3505/files/Traction_Black_2.avif?v=1760663721" alt="Pod 1">
+                    <h3>oxva xlim go DNA </h3>
+                    <p>$30.00</p> 
+
+                </div>
+
+ <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfM7Bkzz04YI_SLHEo6MDvd2DoJziS__qqv-5WydmZNQ&s" alt="Pod 1">
+                    <h3>Vaporesso Xros nano  </h3>
+                    <p>$.00</p> 
+
+                </div>
+
+                 <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHCk4uTrSJPmQippFA0O50zQzJhxTiLAE4mK-awtDe4w&s" alt="Pod 1">
+                    <h3>Caliburn G3 Light </h3>
+                    <p>$12.00</p> 
+
+                </div>
+
+                 <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://vaping101.co.uk/cdn/shop/files/voopoo-argus-a-pod-vape-kit-Phantom-Black_480x.webp?v=1720441803" alt="Pod 1">
+                    <h3>Argus A </h3>
+                    <p>$30.00</p> 
+
+                </div>
+
+                 <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://store.vaporesso.com/cdn/shop/files/LUXEXRMAX_FlameRed.png?v=1761553206&width=1946" alt="Pod 1">
+                    <h3>Vaporesso XR Max </h3>
+                    <p>$38.00</p> 
+
+                </div>
+
+                 <div class="product" data-category="pods" onclick="openOrderModal('Pod Product 1')">
+                    <img src="https://images.olx.com.pk/thumbnails/543448130-400x300.jpeg" alt="Pod 1">
+                    <h3>Smoke Znex RF </h3>
+                    <p>$8.00</p> 
+
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://vapestation.pk/wp-content/uploads/2023/10/Geekvape-Q-Cartridge-Pods.jpg" alt="Cartridge 1">
+                    <h3> Sounder Coil (3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8jNhbROWN5a1XxKxtud7oLY4d4lxRMLMNlQ&s" alt="Cartridge 1">
+                    <h3> Oxva Oneo Coil (3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHxIV821ncQ7_mEEXE3YHRLwpKYDsAVwVNiQ&s" alt="Cartridge 1">
+                    <h3> Voopo VThru Coil (3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS-hjzlGsaXOpHgBVeJh2r_maoT-dIqm7G-Q&s" alt="Cartridge 1">
+                    <h3> Uwell Caliburn G coil (2ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWn8QaGeTp2jrt74-Yc6xGkHVXluc4BR1JkA&s" alt="Cartridge 1">
+                    <h3> Smoke Znex Coil(3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+
+<div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://cdn11.bigcommerce.com/s-8tn3otes3v/images/stencil/600x600/products/8696/56380/VooPoo_Argus_Replacement_Pod_Cartridge_V2_-_3PK_3_mLFront__89565.1742852191.jpg?c=2" alt="Cartridge 1">
+                    <h3> Argus for all devices Coil(3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://vipvapestore.pk/cdn/shop/files/0.4ohms-Uwell-Caliburn-G3-Pod.webp?v=1730211738" alt="Cartridge 1">
+                    <h3> Caliburn G3 Light (3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                <div class="product" data-category="cartridges" onclick="openOrderModal('Cartridge Product 1')">
+                    <img src="https://tobaccohouse.pk/cdn/shop/files/OXVA-NeXLIM-CARTRIDGE-1.2_480x_f61a26a2-1c86-4685-a34c-4e167e12f425.webp?v=1734530693&width=823" alt="Cartridge 1">
+                    <h3> Nexlim Coil(3ml) </h3>
+                    <p>$3.00</p>
+                </div>
+
+                   <div class="product" data-category="puff" onclick="openOrderModal('Puff Pod 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYM6gl4U-v45nJvA6XkZI1uf9Kf1_iqNfJqA&s" alt="Puff Pod 1">
+                    <h3>Puff pod dispossiable </h3>
+                    <p>$15.00</p>
+                </div>
+
+                   <div class="product" data-category="puff" onclick="openOrderModal('Puff Pod 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTntN1WjRgajWKceq1qxux_sE26rVpY2exmMQ&s" alt="Puff Pod 1">
+                    <h3>Puff pod dispossiable </h3>
+                    <p>$15.00</p>
+                </div>
+
+                   <div class="product" data-category="puff" onclick="openOrderModal('Puff Pod 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_ES9PilypVdip4ktZgfHJIMX87l-SuWfrEA&s" alt="Puff Pod 1">
+                    <h3>Puff pod dispossiable </h3>
+                    <p>$15.00</p>
+                </div>
+
+                   <div class="product" data-category="puff" onclick="openOrderModal('Puff Pod 1')">
+                    <img src="https://thevapetown.com/cdn/shop/files/Posh-Max-2.0-Gummy-Bear-Ice-5200-Puffs.webp?height=709&v=1750721910" alt="Puff Pod 1">
+                    <h3>Puff pod dispossiable </h3>
+                    <p>$15.00</p>
+                </div>
+
+                    <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrnWJhzB5rYPBg0xMcpCUFcgjfIG-fOt7E0HIFhrkRC5pxLL7Jqst1tzG26f6jo-1Tcnk&usqp=CAU" alt="Pod 1">
+                    <h3>pineappale ICE </h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+                       <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://karachivapers.com/cdn/shop/files/pineapplemango.webp?v=1750622140" alt="Pod 1">
+                    <h3>pineappale Mango </h3>
+                    <p>$12.00</p> 
+                
+                
+                </div>
+
+                       <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT7TnZ-Tr2eFBCPCeyOawaEZ_YLBBrgbb0Q49NOIAJMM7Za62JLCu0XArSPxcXR0Z4DRw&usqp=CAU" alt="Pod 1">
+                    <h3>pineappale passionfruit  </h3>
+                    <p>$12.00</p> 
+                
+                
+                </div>
+
+                       <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOttmMs81NYXi3JqwoHYfbEdzY7hJCU4pzmMJq7VDatS5NWJHZzLipTcYGVFgLyXinfW4&usqp=CAU" alt="Pod 1">
+                    <h3>pineappale JAM </h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+                          <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://vapenbeyond.com/cdn/shop/files/Tokyo-Super-Cool-Blue-Pineapple-30ml.jpg?v=1742487658" alt="Pod 1">
+                    <h3>pineappale Blue </h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+
+                          <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://e-litecigs.com/cdn/shop/files/TOKYO-SUPER-COOL-PINK-PINEAPPLE-FRUIT-ICE---SALTNIC-30ML-50MG-1PC_2048x.webp?v=1754893163" alt="Pod 1">
+                    <h3>pineappale Pink </h3>
+                    <p>$12.00</p> 
+                
+                
+                </div>
+
+
+                          <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://karachivapers.com/cdn/shop/files/lychee.webp?v=1750633139" alt="Pod 1">
+                    <h3>pineappale Lychee</h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+
+                          <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://vapecloud.pk/wp-content/uploads/2025/04/TOKYO-SUPER-COOL-PINEAPPLE-PEACH-35MG-30ML.webp" alt="Pod 1">
+                    <h3>pineappale Peach </h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+
+                          <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://vapemall.pk/cdn/shop/files/Tokyo-Super-Cool-Pineapple-Kiwi-30ml-600x600.jpg?v=1724335510" alt="Pod 1">
+                    <h3>pineappale Kiwi</h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+         <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF9Ll9LZOioUkeLFBPg8alW8FqJ_YpbeyMu5iurIBdWeRh0AqfYCMi1X-kO2xAoHP5Lr0&usqp=CAU" alt="Pod 1">
+                    <h3>pomogranate</h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+                         <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT63yZSxtFhY60gFB06Ir-52FNwXvhY0CcPkA&s" alt="Pod 1">
+                    <h3>Red Bull</h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+                         <div class="product" data-category="e liquids" onclick="openOrderModal('e liquids Product 1')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9RAUop3v-56C9LVzhVIQeWLE8W7vLhXZpYw&s" alt="Pod 1">
+                    <h3>watermelon Strawberry</h3>
+                    <p>$10.00</p> 
+                
+                
+                </div>
+
+
+            </div>
+
+
+            </div>
+        </div>
+
+        
+    <!-- About Section -->
+    <div id="about" class="section">
+        <h1>About Us</h1>
+        <p> <b> 
+            <u>
+                Welcome to Vape Zone by Bilal
+            </u>
+
+        </b> . We offer the best vape products in town  
+                    
+         [VAPE ZONE BY BILAL], your ultimate destination for premium vaping products.
+We believe vaping is more than just a habit — its a lifestyle. Our mission is to bring you high-quality, authentic, and affordable vapes that deliver smooth flavor and satisfaction every time.
+
+At [Your Brand Name], we offer a wide range of disposable vapes, e-liquids, and accessories from trusted brands. Whether you're new to vaping or a pro, we’ve got something for everyone.
+
+We value quality, safety, and customer trust — because your experience matters most.
+Join our community and discover why thousands choose us as their go-to vape store.
+
+Stay smooth. Stay satisfied. Stay vaping..</p>
+
+<p> <b> <u>
+    (Description for pod)
+</u> </b>
+Experience smooth and satisfying vaping with our advanced Vape Pod Device. Designed for performance and portability, this device delivers consistent flavor and vapor every time. Its sleek and compact design fits perfectly in your hand or pocket, making it ideal for everyday use. Compatible with multiple cartridge options, it ensures convenience and style in one powerful device.
+
+Features:
+
+Compact, lightweight & ergonomic design
+
+Long-lasting rechargeable battery
+
+Fast USB Type-C charging
+
+LED indicator for battery status
+
+Compatible with refillable or prefilled cartridges</p>
+
+<p><b>(Usage Warning:
+Always remove the pod or coil before charging. Charging the device with the pod or coil inserted may damage the coil or reduce its lifespan.)</b>
+ <br>
+ <br>
+ <font color="red"> <b>(Warning)  </b> </font> 
+ <ul>
+    This product is intended for adult smokers only (18+). Keep out of reach of children and pets. Nicotine is an addictive substance.
+ </ul> 
+
+</p>
+<p> <b> <u>
+     Cartridge  Description
+</u></b> 
+Enjoy premium flavor and smooth vapor with our high-quality Vape Cartridges. Filled with carefully blended e-liquid, each cartridge is crafted to deliver rich taste and satisfying clouds. Compatible with most pod devices, it offers a leak-proof design and easy installation for a seamless vaping experience.
+
+Specifications:
+
+Premium quality e-liquid formulation
+
+Leak-resistant cartridge design
+
+Smooth and consistent vapor production
+
+Available in multiple flavors and nicotine strengths
+
+Warning:
+This product contains nicotine. Nicotine is an addictive chemical. Not for sale to minors. Store in a cool, dry place away from sunlight </p>
+
+<p><b> 💨 Coil Care & Maintenance Guide</b>
+
+To keep your coil fresh and long-lasting, please follow these steps carefully:
+
+Prime your coil before use:
+Pehle coil ke cotton part par 2 3 drops e-liquid ke daal kar 5 minutes tak soak hone dein.
+
+Avoid dry hits:
+Hamesha ensure karein ke pod me liquid ho — khali pod pe vape na karein.
+
+Remove pod before charging:
+Device charge karte waqt pod ya coil hamesha nikal dein, warna coil damage ho sakta hai.
+
+Do not overuse the coil:
+5–7 days use ke baad taste burn feel ho to coil replace kar dein.
+
+Store properly:
+Coil ko hamesha thandi, dry jagah par rakhein — direct sunlight aur moisture se bachayein.
+
+Use original e-liquid only:
+Low-quality liquid coil ki life aur flavor dono kharab karta hai.</p>
+
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="section">
+        <h1>Contact Us</h1>
+        <p>Email: info@vapezonebilal.com</p>
+        <p>Phone: 03212801591</p>
+        
+
+    </div>
+
+
+        <!-- Map Section -->
+        <div class="map-section">
+            <h2>Our Location</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.0!2d67.0!3d24.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU0JzAwLjAiTiA2N8KwMDAnMDAuMCJF!5e0!3m2!1sen!2s!4v1234567890!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Now Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <h2>Order Now</h2>
+            <form id="order-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Product" id="product-name" readonly>
+                <input type="number" placeholder="Quantity" required>
+                <button type="submit">Submit Order</button>
+            </form>
+            <button onclick="closeOrderModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons">
+            <a href="https://wa.me/03212801591" target="_blank">📱 WhatsApp</a>
+            <a href="https://instagram.com/vapezonebilal" target="_blank">📷 Instagram</a>
+            <a href="https://facebook.com/vapezonebilal" target="_blank">📘 Facebook</a>
+             <p>Email: info@vapezonebilal.com</p>
+        </div>
+        <p>&copy; 2025 Vape Zone by Bilal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Product Filtering
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Order Modal
+        function openOrderModal(productName) {
+            document.getElementById('product-name').value = productName;
+            document.getElementById('order-modal').style.display = 'flex';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').style.display = 'none';
+        }
+
+        // Form Submission (Basic)
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Order submitted!');
+            closeOrderModal();
+        });
+    </script>
+</body>
+</html>
